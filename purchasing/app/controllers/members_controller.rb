@@ -3,7 +3,7 @@ class MembersController < ApplicationController
     @pagy, @members = pagy(:offset, GymMember.all)
 
     render json: {
-      members: @members # refactor: send pagy metadata hash (depends on the client needs)
+      members: GymMemberSerializer.collection(@members) # refactor: send pagy metadata hash (depends on the client needs)
     }, status: :ok
   end
 
