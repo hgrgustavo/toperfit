@@ -35,6 +35,9 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   http: ^1.6.0
+  json_annotation: ^4.12.0
+  build_runner: ^2.17.1
+  json_serializable: ^6.15.2
 
 dev_dependencies:
   flutter_test:

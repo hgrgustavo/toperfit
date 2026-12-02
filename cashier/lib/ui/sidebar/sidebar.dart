@@ -33,7 +33,7 @@ class Sidebar extends StatelessWidget {
 								TextButton.icon(
 									onPressed: () => selectedIndex == 0 ? callbackWithIndex(0) : null,
 									icon: const Icon(Icons.people_alt, size: 30),
-									label: const Text("Membros", style: TextStyle(fontSize: 20)),
+									label: const Text("Members", style: TextStyle(fontSize: 20)),
 									style: TextButton.styleFrom(
 										iconColor: Colors.black,
 										foregroundColor: Colors.black
