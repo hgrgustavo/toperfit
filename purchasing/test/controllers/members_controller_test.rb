@@ -49,4 +49,13 @@ class MembersControllerTest < ActionDispatch::IntegrationTest
 
     assert_empty first_page_ids & second_page_ids
   end
+
+  test "query 'chris' should return CHRISTOPHER" do
+    chris = FactoryBot.create(:gym_member, :christopher)
+    get members_path, params: { q: "chris" }
+    assert_response :ok
+    members = JSON.parse(response.body)["members"]
+    assert members.size == 1
+    assert members.fetch(0) { |hash| hash.value?("CHRISTOPHER STARK WEST") }
+  end
 end

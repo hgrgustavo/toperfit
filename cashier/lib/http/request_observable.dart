@@ -5,9 +5,16 @@ class RequestObservable<T> extends ValueNotifier<AsyncState<T>> {
   final Future<T> Function() _action;
   bool _disposed = false;
 
-  RequestObservable(this._action) : super(AsyncIdle<T>());
+  RequestObservable(this._action, {bool autoExecute = true})
+    : super(AsyncIdle<T>()) {
+    if (autoExecute) {
+      execute();
+    }
+  }
 
   Future<void> execute() async {
+    if (_disposed) return;
+
     value = AsyncLoading<T>();
     try {
       final result = await _action();

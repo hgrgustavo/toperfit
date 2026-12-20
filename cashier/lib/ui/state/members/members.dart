@@ -4,7 +4,6 @@ import 'package:cashier/ui/sidebar/sidebar.dart';
 import 'package:cashier/ui/sidebar/sidebar_title.dart';
 import 'package:cashier/ui/headers.dart';
 import 'package:cashier/ui/state/members/table_query.dart';
-import 'package:cashier/http/controller/gym_member_controller.dart';
 
 class Members extends State<ContentLayout> {
   int _selectedIndex = 0;
@@ -36,7 +35,7 @@ class Members extends State<ContentLayout> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Headers(mainHeaderContent: "Members", subHeaderContent: "A view of all members, ready for management."),
-                TableQuery(membersController: GymMemberController(),),
+                TableQuery(),
               ],
             ),
           ),

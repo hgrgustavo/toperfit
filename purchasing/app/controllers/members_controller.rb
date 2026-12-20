@@ -1,9 +1,12 @@
 class MembersController < ApplicationController
   def index
-    @pagy, @members = pagy(:offset, GymMember.all)
+    members = GymMember.search_by_query(params[:q])
+
+    @pagy, @members = pagy(:offset, members) 
 
     render json: {
-      members: GymMemberSerializer.collection(@members) # refactor: send pagy metadata hash (depends on the client needs)
+      members: GymMemberSerializer.collection(@members),
+      meta: @pagy.data_hash(data_keys: %i[count]) # refactor: add more pagination metadata when data increase
     }, status: :ok
   end
 

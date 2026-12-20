@@ -1,21 +1,49 @@
 services:
-  db:
+  database-dev:
     image: postgres:18
     volumes:
       - postgres_data:/var/lib/postgresql
-    env_file: .env.d/postgres.env
+    env_file: .env.d/postgres-dev.env
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U hgr"]
+      test: ["CMD-SHELL", "pg_isready -U hgr -d purchasing_development"]
       interval: 5s
       timeout: 5s
       retries: 5
+      
+  database-test:
+    image: postgres:18
+    volumes:
+      - type: tmpfs
+        target: /tmp/pgdata 
+        tmpfs:
+          size: 268435456 # 256 * 1024 * 1024
+    command: >
+      postgres
+      -c shared_buffers=64MB
+      -c fsync=off
+      -c synchronous_commit=off
+      -c full_page_writes=off
+      -c wal_level=minimal
+      -c max_wal_senders=0
+    env_file: .env.d/postgres-test.env
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hgr -d purchasing_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 384M
 
   web:
     user: root
     build: .
-    command: bash -c "rm -f tmp/pids/server.pid; bundle check || bundle install; ./bin/rails db:reset; ./bin/rails server -b 0.0.0.0"
+    command: bash -c "rm -f tmp/pids/server.pid; bundle check || bundle install; ./bin/rails server -b 0.0.0.0"
     environment:
       - BUNDLE_PATH=/usr/local/bundle
     volumes:
@@ -26,10 +54,9 @@ services:
       - "3000:3000"
     env_file:
       - .env.d/uids.env
-      - .env.d/rails.env
-      - .env.d/postgres.env
+      - .env.d/postgres-test.env
     depends_on:
-      db:
+      database-test:
         condition: service_healthy
     stdin_open: true
     tty: true
