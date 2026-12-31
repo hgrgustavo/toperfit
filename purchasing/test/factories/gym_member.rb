@@ -15,5 +15,11 @@ FactoryBot.define do
       birthdate { Date.new(1990, 5, 11) }
       gender { "female" }
     end
+    
+    trait :christopher do
+      name {"CHRISTOPHER STARK WEST"}
+      birthdate { Date.new(1993, 3, 11) }
+      gender { "male" }
+    end
   end
 end

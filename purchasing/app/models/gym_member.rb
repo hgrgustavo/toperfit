@@ -23,4 +23,16 @@ class GymMember < ApplicationRecord
               converter: ->(gender) {
                 gender.is_a?(GymMemberAggregate::Gender) ? gender : GymMemberAggregate::Gender.new(gender)
               }
+
+  # refactor: optimize scope query
+  # fix: why query 'chris' doesnt return christopher 
+  scope :search_by_query, ->(query) {
+    if query.present?
+      sanitized_query = "%#{sanitize_sql_like(query.strip)}%"
+      where(
+        "name ILIKE :q OR gender ILIKE :q OR TO_CHAR(birthdate, 'YYYY-MM-DD') ILIKE :q",
+        q: sanitized_query
+      )
+    end
+  }
 end

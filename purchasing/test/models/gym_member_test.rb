@@ -15,5 +15,5 @@ class GymMemberTest < ActiveSupport::TestCase
     assert_raises(ArgumentError) do
       FactoryBot.create(:gym_member, :krystina)
     end
-  end
+  end 
 end
